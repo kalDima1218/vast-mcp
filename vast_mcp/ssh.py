@@ -31,7 +31,7 @@ _COMMON_OPTS = [
 
 
 def build_ssh_argv(endpoint: SSHEndpoint, remote_command: str) -> list[str]:
-    wrapped = "bash -c " + repr(remote_command)
+    wrapped = "bash -c " + shlex.quote(remote_command)
     return [
         "ssh",
         "-i", str(endpoint.key_path),
@@ -87,6 +87,7 @@ async def _run_argv(argv: list[str], timeout: float) -> SSHResult:
         stdout_b, stderr_b = await asyncio.wait_for(proc.communicate(), timeout=timeout)
     except asyncio.TimeoutError as e:
         proc.kill()
+        await proc.wait()
         raise TimeoutError(f"command exceeded {timeout}s: {argv[0]}") from e
     return SSHResult(
         stdout=stdout_b.decode(errors="replace"),

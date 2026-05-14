@@ -26,7 +26,7 @@ def test_build_ssh_argv_basic(endpoint: SSHEndpoint) -> None:
     assert "StrictHostKeyChecking=no" in argv
     assert "UserKnownHostsFile=/dev/null" in argv
     assert argv[-2] == "root@ssh4.vast.ai"
-    assert argv[-1] == "bash -c 'nvidia-smi'"
+    assert argv[-1] == "bash -c nvidia-smi"
 
 
 def test_build_ssh_argv_quotes_special_chars(endpoint: SSHEndpoint) -> None:
@@ -90,6 +90,8 @@ async def test_runner_run_timeout(monkeypatch, endpoint: SSHEndpoint) -> None:
                 return (b"", b"")
             def kill(self):
                 self.returncode = -9
+            async def wait(self):
+                return self.returncode
         return P()
 
     monkeypatch.setattr("asyncio.create_subprocess_exec", fake_exec)
