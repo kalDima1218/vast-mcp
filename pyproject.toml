@@ -28,3 +28,9 @@ build-backend = "hatchling.build"
 asyncio_mode = "auto"
 testpaths = ["tests"]
 markers = ["integration: requires live Vast instance (run manually)"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["vast_mcp"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"vast_mcp/migrations.sql" = "vast_mcp/migrations.sql"
