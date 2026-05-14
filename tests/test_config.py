@@ -50,3 +50,14 @@ def test_default_instance_id_parsed(fake_env, monkeypatch):
     monkeypatch.setenv("VAST_DEFAULT_INSTANCE_ID", "42")
     cfg = Config.load()
     assert cfg.default_instance_id == 42
+
+
+def test_invalid_default_instance_id_raises(monkeypatch, tmp_path):
+    key = tmp_path / "k"
+    key.write_text("k")
+    key.chmod(0o600)
+    monkeypatch.setenv("VAST_API_KEY", "x")
+    monkeypatch.setenv("VAST_SSH_KEY_PATH", str(key))
+    monkeypatch.setenv("VAST_DEFAULT_INSTANCE_ID", "not-a-number")
+    with pytest.raises(ConfigError, match="integer"):
+        Config.load()

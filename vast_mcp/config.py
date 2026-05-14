@@ -43,7 +43,15 @@ class Config:
             )
 
         default_raw = os.getenv("VAST_DEFAULT_INSTANCE_ID", "").strip()
-        default_id = int(default_raw) if default_raw else None
+        if default_raw:
+            try:
+                default_id: int | None = int(default_raw)
+            except ValueError as e:
+                raise ConfigError(
+                    f"VAST_DEFAULT_INSTANCE_ID must be an integer; got {default_raw!r}"
+                ) from e
+        else:
+            default_id = None
 
         return cls(
             vast_api_key=api_key,
