@@ -1,0 +1,26 @@
+# Local state
+state.db
+state.db-journal
+state.db-wal
+state.db-shm
+
+# Env / secrets
+.env
+.env.local
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
