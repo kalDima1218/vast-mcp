@@ -132,8 +132,11 @@ class JobManager:
         exit_path = f"{workdir}/exit_code"
         remote_output = f"{workdir}/{output_filename}" if output_filename else log_path
 
+        # Wrap user command in a subshell so any `cd` inside it cannot move
+        # CWD before the stdout.log/exit_code redirects are evaluated — both
+        # paths are relative and must land in workdir.
         inner_with_redirect = (
-            f"{inner_command} > stdout.log 2>&1; echo $? > exit_code"
+            f"( {inner_command} ) > stdout.log 2>&1; echo $? > exit_code"
         )
         tmux_arg = shlex.quote(inner_with_redirect)
         mkdir_part = "" if workdir_already_made else f"mkdir -p {workdir} && "
