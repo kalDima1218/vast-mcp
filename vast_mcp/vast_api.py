@@ -23,13 +23,26 @@ class Instance:
 
 
 def _to_instance(d: dict[str, Any]) -> Instance:
+    # Prefer direct SSH (public_ipaddr + ports[22/tcp]) so the user's own key
+    # works; fall back to Vast's SSH proxy when direct is unavailable.
+    host: str | None = d.get("ssh_host")
+    port: int | None = int(d["ssh_port"]) if d.get("ssh_port") else None
+    ip = d.get("public_ipaddr")
+    ports = d.get("ports") or {}
+    mapping = ports.get("22/tcp") or []
+    if ip and mapping:
+        try:
+            host = ip
+            port = int(mapping[0]["HostPort"])
+        except (KeyError, ValueError, TypeError, IndexError):
+            pass
     return Instance(
         id=int(d["id"]),
         label=d.get("label"),
         status=d.get("actual_status") or d.get("intended_status") or "unknown",
         gpu_name=d.get("gpu_name"),
-        ssh_host=d.get("ssh_host"),
-        ssh_port=int(d["ssh_port"]) if d.get("ssh_port") else None,
+        ssh_host=host,
+        ssh_port=port,
         hourly_cost=float(d["dph_total"]) if d.get("dph_total") is not None else None,
     )
 
