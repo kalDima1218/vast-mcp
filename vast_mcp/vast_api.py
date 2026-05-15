@@ -43,8 +43,12 @@ class VastClient:
     ) -> None:
         self._client = httpx.AsyncClient(
             base_url=base_url,
-            headers={"Authorization": f"Bearer {api_key}"},
+            headers={
+                "Authorization": f"Bearer {api_key}",
+                "Accept": "application/json",
+            },
             timeout=timeout,
+            follow_redirects=True,
         )
 
     async def close(self) -> None:
