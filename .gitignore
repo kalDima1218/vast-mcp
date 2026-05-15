@@ -24,3 +24,11 @@ venv/
 .idea/
 .vscode/
 .DS_Store
+
+# Local tooling state
+.serena/
+.remember/
+
+# Internal docs and tests (not published)
+docs/
+tests/

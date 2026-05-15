@@ -56,17 +56,3 @@ Add to MCP client config (e.g. `~/Library/Application Support/Claude/claude_desk
 
 - `state.db` (SQLite, WAL) keeps the active instance and the jobs journal.
 - Job stdout lives on the remote instance at `~/workspace/<job_id>/stdout.log`.
-
-## Run tests
-
-```bash
-pip install -e ".[dev]"
-pytest
-```
-
-## Integration tests (manual)
-
-```bash
-export VAST_TEST_INSTANCE_ID=12345678
-pytest -m integration
-```
